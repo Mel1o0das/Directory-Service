@@ -1,0 +1,42 @@
+﻿using CSharpFunctionalExtensions;
+using DirectoryService.Domain.ValueObjects;
+using TimeZone = DirectoryService.Domain.ValueObjects.TimeZone;
+
+namespace DirectoryService.Domain.Locations;
+
+public class Location : Shared.Entity<LocationId>
+{
+    private Location(LocationId id)
+        : base(id)
+    {
+    }
+
+    private Location(
+        LocationId id,
+        Name name,
+        Address address,
+        TimeZone timeZone)
+        : base(id)
+    {
+        Name = name;
+        Address = address;
+        TimeZone = timeZone;
+    }
+
+    public Name Name { get; private set; } = null!;
+
+    public Address Address { get; private set; } = null!;
+
+    public TimeZone TimeZone { get; private set; } = null!;
+
+    public bool IsActive { get; private set; } = true;
+
+    public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
+
+    public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+
+    public static Result<Location, string> Create(Name name, Address address, TimeZone timeZone)
+    {
+        return new Location(LocationId.NewLocationId(), name, address, timeZone);
+    }
+}

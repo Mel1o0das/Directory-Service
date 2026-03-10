@@ -1,0 +1,37 @@
+﻿using CSharpFunctionalExtensions;
+using DirectoryService.Domain.ValueObjects;
+
+namespace DirectoryService.Domain.Positions;
+
+public class Position : Shared.Entity<PositionId>
+{
+    private Position(PositionId id)
+        : base(id)
+    {
+    }
+
+    private Position(
+        PositionId id,
+        Name name,
+        Description description)
+        : base(id)
+    {
+        Name = name;
+        Description = description;
+    }
+
+    public Name Name { get; private set; } = null!;
+
+    public Description Description { get; private set; } = null!;
+
+    public bool IsActive { get; private set; } = true;
+
+    public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
+
+    public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+
+    public static Result<Position, string> Create(Name name, Description description)
+    {
+        return new Position(PositionId.NewPositionId(), name, description);
+    }
+}
