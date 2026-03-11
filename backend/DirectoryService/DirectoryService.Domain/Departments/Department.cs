@@ -6,6 +6,10 @@ namespace DirectoryService.Domain.Departments;
 
 public class Department : Shared.Entity<DepartmentId>
 {
+    private readonly List<Department> _children = [];
+    private readonly List<DepartmentLocation> _locations = [];
+    private readonly List<DepartmentPosition> _positions = [];
+
     // ef core
     private Department(DepartmentId id)
         : base(id)
@@ -43,6 +47,12 @@ public class Department : Shared.Entity<DepartmentId>
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
 
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+
+    public IReadOnlyList<Department> Children => _children;
+
+    public IReadOnlyList<DepartmentLocation> Locations => _locations;
+
+    public IReadOnlyList<DepartmentPosition> Positions => _positions;
 
     public static Result<Department, string> Create(
         Name name,

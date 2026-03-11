@@ -1,4 +1,5 @@
 ﻿using CSharpFunctionalExtensions;
+using DirectoryService.Domain.Departments;
 using DirectoryService.Domain.ValueObjects;
 using TimeZone = DirectoryService.Domain.ValueObjects.TimeZone;
 
@@ -6,6 +7,8 @@ namespace DirectoryService.Domain.Locations;
 
 public class Location : Shared.Entity<LocationId>
 {
+    private readonly List<DepartmentLocation> _departments = [];
+
     private Location(LocationId id)
         : base(id)
     {
@@ -34,6 +37,8 @@ public class Location : Shared.Entity<LocationId>
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
 
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+
+    public IReadOnlyList<DepartmentLocation> Departments => _departments;
 
     public static Result<Location, string> Create(Name name, Address address, TimeZone timeZone)
     {

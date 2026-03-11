@@ -1,10 +1,13 @@
 ﻿using CSharpFunctionalExtensions;
+using DirectoryService.Domain.Departments;
 using DirectoryService.Domain.ValueObjects;
 
 namespace DirectoryService.Domain.Positions;
 
 public class Position : Shared.Entity<PositionId>
 {
+    private readonly List<DepartmentPosition> _departments = [];
+
     private Position(PositionId id)
         : base(id)
     {
@@ -29,6 +32,8 @@ public class Position : Shared.Entity<PositionId>
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
 
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+
+    public IReadOnlyList<DepartmentPosition> Departments => _departments;
 
     public static Result<Position, string> Create(Name name, Description description)
     {
